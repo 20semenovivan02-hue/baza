@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>YAHATIN — практика Верховного Суда, ноябрь 2026</title>
+<style>
+@font-face{font-family:Inter;font-weight:400;font-style:normal;src:url("file:///usr/share/fonts/truetype/macos/Inter-Regular.ttf") format("truetype")}
+@font-face{font-family:Inter;font-weight:500;font-style:normal;src:url("file:///usr/share/fonts/truetype/macos/Inter-Medium.ttf") format("truetype")}
+@font-face{font-family:Inter;font-weight:600;font-style:normal;src:url("file:///usr/share/fonts/truetype/macos/Inter-SemiBold.ttf") format("truetype")}
+@font-face{font-family:Inter;font-weight:700;font-style:normal;src:url("file:///usr/share/fonts/truetype/macos/Inter-Bold.ttf") format("truetype")}
+
+:root{
+  --deep:#15191E; --graphite:#35424D; --steel:#5A6673;
+  --red:#EF3F3D; --red-ink:#C42B29; --red-soft:#FF6F6C;
+  --paper:#F1F1EF; --paper-2:#E6E6E3; --ink:#15191E; --dim:#5B636C;
+  --line:rgba(21,25,30,.14);
+}
+*{box-sizing:border-box}
+@page{size:A4;margin:0}
+html,body{margin:0;padding:0;background:#fff}
+body{font-family:Inter,"Liberation Sans",sans-serif;color:var(--ink);font-weight:400;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.page{
+  width:210mm;min-height:297mm;background:var(--paper);
+  display:flex;flex-direction:column;break-after:page;position:relative;
+}
+.page:last-child{break-after:auto}
+
+.brand{display:flex;flex-direction:column;gap:1.1mm}
+.brand svg{width:34mm;height:auto;display:block}
+.brand small{font-size:6.4pt;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);font-weight:500}
+
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:8mm}
+.top-meta{text-align:right;font-size:8pt;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:600;line-height:1.45}
+.top-meta b{display:block;color:var(--ink);font-weight:700;letter-spacing:.04em}
+
+.kick{display:flex;align-items:center;gap:2.4mm;font-size:8pt;letter-spacing:.11em;text-transform:uppercase;color:var(--dim);font-weight:600}
+.kick i{width:5.5mm;height:1.3px;background:var(--red);display:inline-block;transform:skewX(-40deg);flex:none}
+
+h1{margin:0;font-weight:700;letter-spacing:-.04em;line-height:.96}
+p{margin:0;hyphens:manual;-webkit-hyphens:manual}
+
+/* cover */
+.cover .sheet{padding:12mm 13mm 8mm;display:flex;flex-direction:column;flex:1}
+.cover h1{font-size:34pt;margin-top:5mm;max-width:16ch}
+.lede{margin-top:4.2mm;font-size:11.5pt;line-height:1.45;color:#3E454D;max-width:62ch}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:6.5mm;background:var(--deep);color:#fff}
+.stats div{padding:4.2mm 5mm 4.4mm}
+.stats div+div{box-shadow:inset 1px 0 0 rgba(255,255,255,.14)}
+.stats b{display:block;font-size:26pt;letter-spacing:-.05em;line-height:.9;font-weight:700}
+.stats span{display:block;margin-top:1.6mm;font-size:8pt;line-height:1.3;color:rgba(255,255,255,.72);font-weight:500}
+.stats .hot b{color:var(--red-soft)}
+.fine{margin-top:2.4mm;font-size:8pt;line-height:1.4;color:var(--dim)}
+.changes{list-style:none;margin:5mm 0 0;padding:0}
+.changes li{display:grid;grid-template-columns:12mm 1fr;gap:3mm;padding:2.7mm 0 2.9mm;border-top:1px solid var(--line)}
+.changes li:last-child{border-bottom:1px solid var(--line)}
+.changes em{font-style:normal;font-weight:700;font-size:15pt;letter-spacing:-.04em;line-height:1}
+.changes .lbl{font-size:7.4pt;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.say .lbl{color:var(--red-ink)}
+.hold .lbl{color:var(--steel)}
+.hold em{color:var(--graphite)}
+.changes p{margin-top:.7mm;font-size:10.2pt;line-height:1.38}
+.cover-foot{margin-top:auto;padding-top:4mm;display:flex;justify-content:space-between;gap:8mm;align-items:flex-end;border-top:1px solid var(--line)}
+.cover-foot p{font-size:8.6pt;line-height:1.4;color:var(--dim);max-width:125mm}
+.cover-foot b{color:var(--ink);font-weight:600}
+
+/* cards */
+.card .sheet{padding:10mm 13mm 5mm;flex:1;display:flex;flex-direction:column}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start}
+.idx{display:flex;align-items:center;gap:2.2mm;font-variant-numeric:tabular-nums}
+.idx b{font-size:18pt;font-weight:700;letter-spacing:-.05em;line-height:.8}
+.idx span{font-size:9pt;color:var(--dim);font-weight:600;margin-right:1mm}
+.pill,.tag{font-style:normal;font-size:7.4pt;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding:1.1mm 2.2mm;border-radius:99px}
+.pill{background:var(--deep);color:#fff}
+.tag.say{background:var(--red);color:#fff}
+.tag.hold{background:transparent;color:var(--steel);box-shadow:inset 0 0 0 1px rgba(21,25,30,.28)}
+.card .kick{margin-top:6mm}
+.card h1{font-size:18.5pt;line-height:1.06;letter-spacing:-.035em;margin-top:3mm;max-width:36ch}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:7mm;margin-top:6mm}
+.cols h2,.limit h2{margin:0 0 1.8mm;font-size:7.5pt;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--red-ink)}
+.cols p,.limit p{font-size:10.6pt;line-height:1.45}
+.limit{margin-top:5mm;padding:3.2mm 0 0 3.6mm;border-left:2px solid var(--red)}
+.limit h2{color:var(--ink)}
+
+.cite{background:var(--deep);color:#fff;padding:5.5mm 13mm 6mm;display:grid;grid-template-columns:1fr 32mm;gap:6mm;align-items:center}
+.cite .brand small{color:rgba(255,255,255,.55)}
+.cite .brand svg{width:28mm}
+.cite .who{margin-top:2.6mm;font-size:8.7pt;line-height:1.38;font-weight:500}
+.cite a.url{display:inline-block;margin-top:1.8mm;color:var(--red-soft);font-size:8pt;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,111,108,.55);word-break:break-all}
+.cite .note{margin-top:1.8mm;font-size:7.6pt;line-height:1.35;color:rgba(255,255,255,.68)}
+.qr{display:block;background:#fff;padding:1.4mm;width:32mm;height:32mm}
+.qr img{width:100%;height:100%;display:block}
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <div class="sheet">
+    <header class="top">
+      <a class="brand" href="https://yahatin.ru/">
+        <svg viewBox="0 -0.2 93.91 13.3" role="img" aria-label="YAHATIN" xmlns="http://www.w3.org/2000/svg">
+          <path fill="currentColor" d="M2.938 0.008 L7.420 5.861 L7.604 5.861 L12.086 0.008 L15.026 0.008 L8.802 7.828 L8.802 12.883 L6.222 12.883 L6.222 7.828 L-0.002 0.008 L2.938 0.008"/>
+          <path fill="#EF3F3D" d="M6.926 2.873 L9.209 -0.005 L6.270 -0.005 L5.509 1.020 L6.926 2.873"/>
+          <path fill="currentColor" d="M23.724 7.841 L21.194 2.347 L21.060 2.347 L18.530 7.841 L23.724 7.841 M13.453 12.883 L19.627 0.008 L22.618 0.008 L28.792 12.883 L26.044 12.883 L24.478 9.476 L17.776 9.476 L16.201 12.883 L13.453 12.883"/>
+          <path fill="currentColor" d="M30.283 0.008 L32.871 0.008 L32.871 5.603 L41.425 5.603 L41.425 0.008 L44.021 0.008 L44.021 12.883 L41.425 12.883 L41.425 7.269 L32.871 7.269 L32.871 12.883 L30.283 12.883 L30.283 0.008"/>
+          <path fill="currentColor" d="M55.782 7.841 L53.252 2.347 L53.118 2.347 L50.589 7.841 L55.782 7.841 M45.512 12.883 L51.686 0.008 L54.677 0.008 L60.850 12.883 L58.103 12.883 L56.536 9.476 L49.835 9.476 L48.260 12.883 L45.512 12.883"/>
+          <path fill="currentColor" d="M59.453 0.008 L72.731 0.008 L72.731 1.680 L67.378 1.680 L67.378 12.883 L64.798 12.883 L64.798 1.680 L59.453 1.680 L59.453 0.008"/>
+          <path fill="currentColor" d="M74.675 0.008 H77.263 V12.883 H74.675 Z"/>
+          <path fill="currentColor" d="M93.909 12.883 L91.530 12.883 L82.809 3.441 L82.650 3.441 L82.650 12.883 L80.062 12.883 L80.062 0.008 L82.458 0.008 L91.187 9.463 L91.346 9.463 L91.346 0.008 L93.909 0.008 L93.909 12.883"/>
+        </svg>
+        <small>Юридическая компания</small>
+      </a>
+      <div class="top-meta"><b>Внутренний документ</b>планёрка · 10 минут<br>ноябрь 2026</div>
+    </header>
+
+    <div class="kick" style="margin-top:8mm"><i></i>СКЭС и СКГД · кассация на вступившие в силу</div>
+    <h1>Что меняем в&nbsp;работе</h1>
+    <p class="lede">На планёрке говорим первые три позиции. Две последние в справке: их не пересказываем, коллеги откроют акт по QR. Постановление Правительства №&nbsp;629 в этот выпуск не берём.</p>
+
+    <div class="stats">
+      <div><b>34</b><span>акта СКГД<br>тексты прочитаны</span></div>
+      <div><b>26</b><span>актов СКЭС<br>по существу, без повторов</span></div>
+      <div class="hot"><b>5</b><span>позиций<br>в этой справке</span></div>
+    </div>
+    <p class="fine">Не читались 1&nbsp;029 отказов СКЭС в передаче и 28 определений о передаче. Всего в ноябре по СКЭС на вступившие в силу в справочной — 1&nbsp;559. Среди 34 актов СКГД одно определение только исправляет описку.</p>
+
+    <ol class="changes">
+      <li class="say"><em>01</em><div><div class="lbl">говорим · госконтракт</div><p>Дополнительные работы не оплачиваем и не взыскиваем, пока заказчик не согласился на работы, на перечень и на цену. Письма без этих трёх вещей и «потребительская ценность» согласия не заменяют. Объём, уже установленный экспертизой в другом деле, новым иском не поднимаем.</p></div></li>
+      <li class="say"><em>02</em><div><div class="lbl">говорим · директор</div><p>Исключение общества из ЕГРЮЛ из-за недостоверных сведений не закрывает иск к единственному участнику и директору вне банкротства. Если он молчит и не показывает документы, недобросовестность презюмируется, пока он её не опровергнет.</p></div></li>
+      <li class="say"><em>03</em><div><div class="lbl">говорим · земля</div><p>Отказ в выкупе всего участка ИЖС только потому, что дом занимает малую долю площади, не держится, если участок внутри градостроительного регламента и других оснований статьи 39.16 ЗК нет.</p></div></li>
+      <li class="hold"><em>04</em><div><div class="lbl">в справке · долевое строительство</div><p>Убытки по одному дому — расселение, обследование, устранение недостатков — не делим между застройщиками, пока не ясна причинная роль каждого. Передача прав по ДДУ сама по себе прежнего не освобождает и нового его действиями не нагружает.</p></div></li>
+      <li class="hold"><em>05</em><div><div class="lbl">в справке · банкротство наследника</div><p>Кредитные каникулы умершего заёмщика на наследника сами не переходят. Но пока банк, зная о наследнике, не сообщил, что льгота кончилась, и не выдал новый график, просрочки для банкротства нет.</p></div></li>
+    </ol>
+
+    <footer class="cover-foot">
+      <p>Дальше — карточки. У каждой сначала строка для практики, затем фабула, позиция и предел. Внизу полное наименование акта: ссылка в тексте кликабельна, QR ведёт туда же. <b>ООО «Юридическая компания «Яхатин»</b></p>
+      <div class="kick"><i></i>стр. 1</div>
+    </footer>
+  </div>
+</section>
+
+<section class="page card">
+  <div class="sheet">
+    <header class="card-top">
+      <div class="brand">
+        <svg viewBox="0 -0.2 93.91 13.3" role="img" aria-label="YAHATIN" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M2.938 0.008 L7.420 5.861 L7.604 5.861 L12.086 0.008 L15.026 0.008 L8.802 7.828 L8.802 12.883 L6.222 12.883 L6.222 7.828 L-0.002 0.008 L2.938 0.008"/><path fill="#EF3F3D" d="M6.926 2.873 L9.209 -0.005 L6.270 -0.005 L5.509 1.020 L6.926 2.873"/><path fill="currentColor" d="M23.724 7.841 L21.194 2.347 L21.060 2.347 L18.530 7.841 L23.724 7.841 M13.453 12.883 L19.627 0.008 L22.618 0.008 L28.792 12.883 L26.044 12.883 L24.478 9.476 L17.776 9.476 L16.201 12.883 L13.453 12.883"/><path fill="currentColor" d="M30.283 0.008 L32.871 0.008 L32.871 5.603 L41.425 5.603 L41.425 0.008 L44.021 0.008 L44.021 12.883 L41.425 12.883 L41.425 7.269 L32.871 7.269 L32.871 12.883 L30.283 12.883 L30.283 0.008"/><path fill="currentColor" d="M55.782 7.841 L53.252 2.347 L53.118 2.347 L50.589 7.841 L55.782 7.841 M45.512 12.883 L51.686 0.008 L54.677 0.008 L60.850 12.883 L58.103 12.883 L56.536 9.476 L49.835 9.476 L48.260 12.883 L45.512 12.883"/><path fill="currentColor" d="M59.453 0.008 L72.731 0.008 L72.731 1.680 L67.378 1.680 L67.378 12.883 L64.798 12.883 L64.798 1.680 L59.453 1.680 L59.453 0.008"/><path fill="currentColor" d="M74.675 0.008 H77.263 V12.883 H74.675 Z"/><path fill="currentColor" d="M93.909 12.883 L91.530 12.883 L82.809 3.441 L82.650 3.441 L82.650 12.883 L80.062 12.883 L80.062 0.008 L82.458 0.008 L91.187 9.463 L91.346 9.463 L91.346 0.008 L93.909 0.008 L93.909 12.883"/></svg>
+      </div>
+      <div class="idx"><b>01</b><span>/ 05</span><i class="pill">СКЭС</i><i class="tag say">говорим</i></div>
+    </header>
+    <div class="kick"><i></i>Госконтракт · дополнительные работы</div>
+    <h1>Допработы не оплачиваются, пока нет согласия на работы, перечень и цену.</h1>
+    <div class="cols">
+      <article>
+        <h2>Фабула</h2>
+        <p>ИП Коростелева Н.С. (правопреемник — ИП Рысев А.В.) и колледж железнодорожного и городского транспорта. Договор подряда от 21 июня 2022 г. №&nbsp;107-225-4/49/3/22 по результатам аукциона, твёрдая цена 6&nbsp;540&nbsp;372,61&nbsp;руб. Иск о 624&nbsp;717,75&nbsp;руб. за дополнительные работы. Три инстанции иск в этой части удовлетворили: письма заказчика от 30 июня и 11 августа 2022 г., потребительская ценность, объект используется.</p>
+      </article>
+      <article>
+        <h2>Позиция</h2>
+        <p>Коллегия отменила акты и в иске отказала. Согласие заказчика должно покрывать сами работы, оплату за его счёт, перечень и цену. Из писем этого не следует. Потребительская ценность согласия не заменяет. Отдельно: объём и стоимость уже установлены экспертизой по делу №&nbsp;А40-22138/2023. Новый иск за пределами этого объёма без подтверждённого согласия — попытка обойти преюдицию и злоупотребление правом.</p>
+      </article>
+    </div>
+    <aside class="limit">
+      <h2>Предел</h2>
+      <p>Отказ касается этого иска. Опора: п.&nbsp;5 ст.&nbsp;709, п.&nbsp;3 и 4 ст.&nbsp;743 ГК, п.&nbsp;2 ст.&nbsp;34 и ст.&nbsp;95 Закона №&nbsp;44-ФЗ, п.&nbsp;35 Обзора №&nbsp;2 (2020), п.&nbsp;12 и 20 обзора по закупкам от 28 июня 2017 г., ст.&nbsp;10 ГК. Немедленные работы, когда остановка грозит гибелью объекта, коллегия как основание оплаты не признала: такой необходимости не было.</p>
+    </aside>
+  </div>
+  <footer class="cite">
+    <div>
+      <p class="who">Определение Судебной коллегии по экономическим спорам Верховного Суда Российской Федерации от 20 ноября 2026 г. №&nbsp;305-ЭС26-10912. Резолютивная часть объявлена 18 ноября 2026 г. Дело №&nbsp;А40-246174/2024.</p>
+      <a class="url" href="https://www.vsrf.ru/lk/practice/stor_pdf_ec/2582754">vsrf.ru/lk/practice/stor_pdf_ec/2582754</a>
+    </div>
+    <a class="qr" href="https://www.vsrf.ru/lk/practice/stor_pdf_ec/2582754"><img src="qr/01.png" alt="QR на текст акта"></a>
+  </footer>
+</section>
+
+<section class="page card">
+  <div class="sheet">
+    <header class="card-top">
+      <div class="brand">
+        <svg viewBox="0 -0.2 93.91 13.3" role="img" aria-label="YAHATIN" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M2.938 0.008 L7.420 5.861 L7.604 5.861 L12.086 0.008 L15.026 0.008 L8.802 7.828 L8.802 12.883 L6.222 12.883 L6.222 7.828 L-0.002 0.008 L2.938 0.008"/><path fill="#EF3F3D" d="M6.926 2.873 L9.209 -0.005 L6.270 -0.005 L5.509 1.020 L6.926 2.873"/><path fill="currentColor" d="M23.724 7.841 L21.194 2.347 L21.060 2.347 L18.530 7.841 L23.724 7.841 M13.453 12.883 L19.627 0.008 L22.618 0.008 L28.792 12.883 L26.044 12.883 L24.478 9.476 L17.776 9.476 L16.201 12.883 L13.453 12.883"/><path fill="currentColor" d="M30.283 0.008 L32.871 0.008 L32.871 5.603 L41.425 5.603 L41.425 0.008 L44.021 0.008 L44.021 12.883 L41.425 12.883 L41.425 7.269 L32.871 7.269 L32.871 12.883 L30.283 12.883 L30.283 0.008"/><path fill="currentColor" d="M55.782 7.841 L53.252 2.347 L53.118 2.347 L50.589 7.841 L55.782 7.841 M45.512 12.883 L51.686 0.008 L54.677 0.008 L60.850 12.883 L58.103 12.883 L56.536 9.476 L49.835 9.476 L48.260 12.883 L45.512 12.883"/><path fill="currentColor" d="M59.453 0.008 L72.731 0.008 L72.731 1.680 L67.378 1.680 L67.378 12.883 L64.798 12.883 L64.798 1.680 L59.453 1.680 L59.453 0.008"/><path fill="currentColor" d="M74.675 0.008 H77.263 V12.883 H74.675 Z"/><path fill="currentColor" d="M93.909 12.883 L91.530 12.883 L82.809 3.441 L82.650 3.441 L82.650 12.883 L80.062 12.883 L80.062 0.008 L82.458 0.008 L91.187 9.463 L91.346 9.463 L91.346 0.008 L93.909 0.008 L93.909 12.883"/></svg>
+      </div>
+      <div class="idx"><b>02</b><span>/ 05</span><i class="pill">СКГД</i><i class="tag say">говорим</i></div>
+    </header>
+    <div class="kick"><i></i>Контролирующее лицо · вне банкротства</div>
+    <h1>Исключение из ЕГРЮЛ за недостоверность не закрывает иск к директору.</h1>
+    <div class="cols">
+      <article>
+        <h2>Фабула</h2>
+        <p>ООО «Торговый Дом Нефтьмагистраль» против Перова М.В., единственного учредителя и директора ООО «РДК». Общество исключено из ЕГРЮЛ 1 августа 2024 г. из-за недостоверных сведений. Исполнительное производство окончено 6 сентября 2024 г.: должника и имущество не нашли, остаток 365&nbsp;500,49&nbsp;руб., взыскано 0. Перов в суд не являлся и возражений не заявлял. Три инстанции в иске отказали и возложили доказывание на кредитора.</p>
+      </article>
+      <article>
+        <h2>Позиция</h2>
+        <p>Коллегия отменила акты и сама взыскала 365&nbsp;500,49&nbsp;руб. долга и 71&nbsp;638&nbsp;руб. пошлины. У кредитора нет доступа к внутренним документам, поэтому недобросовестность контролирующего лица при таком исключении презюмируется. Опровергнуть её должен ответчик: долг возник по независящим от него обстоятельствам, а действия не вышли за обычный деловой риск. Молчание и отказ от документов эту презумпцию не снимают.</p>
+      </article>
+    </div>
+    <aside class="limit">
+      <h2>Предел</h2>
+      <p>Это решение по существу, не передача жалобы. Суммы взысканы в этом деле. Директор отвечает не «автоматически после исключения», а когда не опроверг презумпцию. Он знал о неисполненном решении по делу №&nbsp;А41-82646/21 и не подавал на банкротство общества. Опора: ст.&nbsp;10, 53.1 и 1064 ГК.</p>
+    </aside>
+  </div>
+  <footer class="cite">
+    <div>
+      <p class="who">Определение Судебной коллегии по гражданским делам Верховного Суда Российской Федерации от 10 ноября 2026 г. №&nbsp;5-КГ26-117-К2.</p>
+      <a class="url" href="https://www.vsrf.ru/lk/practice/stor_pdf/2581740">vsrf.ru/lk/practice/stor_pdf/2581740</a>
+    </div>
+    <a class="qr" href="https://www.vsrf.ru/lk/practice/stor_pdf/2581740"><img src="qr/02.png" alt="QR на текст акта"></a>
+  </footer>
+</section>
+
+<section class="page card">
+  <div class="sheet">
+    <header class="card-top">
+      <div class="brand">
+        <svg viewBox="0 -0.2 93.91 13.3" role="img" aria-label="YAHATIN" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M2.938 0.008 L7.420 5.861 L7.604 5.861 L12.086 0.008 L15.026 0.008 L8.802 7.828 L8.802 12.883 L6.222 12.883 L6.222 7.828 L-0.002 0.008 L2.938 0.008"/><path fill="#EF3F3D" d="M6.926 2.873 L9.209 -0.005 L6.270 -0.005 L5.509 1.020 L6.926 2.873"/><path fill="currentColor" d="M23.724 7.841 L21.194 2.347 L21.060 2.347 L18.530 7.841 L23.724 7.841 M13.453 12.883 L19.627 0.008 L22.618 0.008 L28.792 12.883 L26.044 12.883 L24.478 9.476 L17.776 9.476 L16.201 12.883 L13.453 12.883"/><path fill="currentColor" d="M30.283 0.008 L32.871 0.008 L32.871 5.603 L41.425 5.603 L41.425 0.008 L44.021 0.008 L44.021 12.883 L41.425 12.883 L41.425 7.269 L32.871 7.269 L32.871 12.883 L30.283 12.883 L30.283 0.008"/><path fill="currentColor" d="M55.782 7.841 L53.252 2.347 L53.118 2.347 L50.589 7.841 L55.782 7.841 M45.512 12.883 L51.686 0.008 L54.677 0.008 L60.850 12.883 L58.103 12.883 L56.536 9.476 L49.835 9.476 L48.260 12.883 L45.512 12.883"/><path fill="currentColor" d="M59.453 0.008 L72.731 0.008 L72.731 1.680 L67.378 1.680 L67.378 12.883 L64.798 12.883 L64.798 1.680 L59.453 1.680 L59.453 0.008"/><path fill="currentColor" d="M74.675 0.008 H77.263 V12.883 H74.675 Z"/><path fill="currentColor" d="M93.909 12.883 L91.530 12.883 L82.809 3.441 L82.650 3.441 L82.650 12.883 L80.062 12.883 L80.062 0.008 L82.458 0.008 L91.187 9.463 L91.346 9.463 L91.346 0.008 L93.909 0.008 L93.909 12.883"/></svg>
+      </div>
+      <div class="idx"><b>03</b><span>/ 05</span><i class="pill">СКЭС</i><i class="tag say">говорим</i></div>
+    </header>
+    <div class="kick"><i></i>Земля · выкуп участка ИЖС</div>
+    <h1>Малая площадь дома не повод отказать в выкупе всего участка ИЖС.</h1>
+    <div class="cols">
+      <article>
+        <h2>Фабула</h2>
+        <p>ИП Кононова А.А. (деятельность ИП прекращена 5 июля 2026 г.) арендовала у администрации Темрюкского района 2&nbsp;401 кв.&nbsp;м в пос. Кучугуры: договор от 18 июля 2023 г., 10 лет, ИЖС. Построила дом 64 кв.&nbsp;м, право зарегистрировано 22 ноября 2023 г., и просила выкуп без торгов. Отказ от 14 июня 2024 г.: участок слишком велик для дома. Три инстанции в требованиях отказали.</p>
+      </article>
+      <article>
+        <h2>Позиция</h2>
+        <p>Коллегия отменила акты и, не возвращая дело, признала отказ незаконным. Площадь участка ИЖС — не только пятно дома: для собственных нужд считаются культуры, гараж, хозпостройки. ПЗЗ Фонталовского сельского поселения, зона Ж-1: минимум 500, максимум 2&nbsp;500 кв.&nbsp;м, застройка не более 60%, дом не более 300 кв.&nbsp;м. И 2&nbsp;401, и 64 внутри регламента. Других оснований статьи 39.16 ЗК в отказе не названо.</p>
+      </article>
+    </div>
+    <aside class="limit">
+      <h2>Предел</h2>
+      <p>Администрацию обязали принять решение о предоставлении участка в собственность и направить проект договора купли-продажи. Расторгнуть аренду резолютивная часть не обязывает, хотя заявитель это просила. За пределами регламента этот вывод не работает. Опора: подп.&nbsp;6 п.&nbsp;2 ст.&nbsp;39.3, п.&nbsp;1 ст.&nbsp;39.20 и п.&nbsp;5 ст.&nbsp;39.17 ЗК.</p>
+    </aside>
+  </div>
+  <footer class="cite">
+    <div>
+      <p class="who">Определение Судебной коллегии по экономическим спорам Верховного Суда Российской Федерации от 6 ноября 2026 г. №&nbsp;308-ЭС26-7100. Резолютивная часть объявлена 28 октября 2026 г. Дело №&nbsp;А32-36147/2024.</p>
+      <a class="url" href="https://www.vsrf.ru/lk/practice/acts?number=308-%D0%AD%D0%A126-7100&amp;numberExact=true">vsrf.ru/lk/practice/acts · номер 308-ЭС26-7100</a>
+      <p class="note">Полный текст коллегии в справочной отдельным файлом на 11 декабря не выложен. По номеру опубликованы определение о передаче от 30 сентября 2026 г. и определение от 6 ноября только об описке в отчестве. QR открывает поиск по номеру. В объявленной резолютивной части было «Александровна»; полный текст уже с «Анатольевна».</p>
+    </div>
+    <a class="qr" href="https://www.vsrf.ru/lk/practice/acts?number=308-%D0%AD%D0%A126-7100&amp;numberExact=true"><img src="qr/03.png" alt="QR на поиск акта по номеру"></a>
+  </footer>
+</section>
+
+<section class="page card">
+  <div class="sheet">
+    <header class="card-top">
+      <div class="brand">
+        <svg viewBox="0 -0.2 93.91 13.3" role="img" aria-label="YAHATIN" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M2.938 0.008 L7.420 5.861 L7.604 5.861 L12.086 0.008 L15.026 0.008 L8.802 7.828 L8.802 12.883 L6.222 12.883 L6.222 7.828 L-0.002 0.008 L2.938 0.008"/><path fill="#EF3F3D" d="M6.926 2.873 L9.209 -0.005 L6.270 -0.005 L5.509 1.020 L6.926 2.873"/><path fill="currentColor" d="M23.724 7.841 L21.194 2.347 L21.060 2.347 L18.530 7.841 L23.724 7.841 M13.453 12.883 L19.627 0.008 L22.618 0.008 L28.792 12.883 L26.044 12.883 L24.478 9.476 L17.776 9.476 L16.201 12.883 L13.453 12.883"/><path fill="currentColor" d="M30.283 0.008 L32.871 0.008 L32.871 5.603 L41.425 5.603 L41.425 0.008 L44.021 0.008 L44.021 12.883 L41.425 12.883 L41.425 7.269 L32.871 7.269 L32.871 12.883 L30.283 12.883 L30.283 0.008"/><path fill="currentColor" d="M55.782 7.841 L53.252 2.347 L53.118 2.347 L50.589 7.841 L55.782 7.841 M45.512 12.883 L51.686 0.008 L54.677 0.008 L60.850 12.883 L58.103 12.883 L56.536 9.476 L49.835 9.476 L48.260 12.883 L45.512 12.883"/><path fill="currentColor" d="M59.453 0.008 L72.731 0.008 L72.731 1.680 L67.378 1.680 L67.378 12.883 L64.798 12.883 L64.798 1.680 L59.453 1.680 L59.453 0.008"/><path fill="currentColor" d="M74.675 0.008 H77.263 V12.883 H74.675 Z"/><path fill="currentColor" d="M93.909 12.883 L91.530 12.883 L82.809 3.441 L82.650 3.441 L82.650 12.883 L80.062 12.883 L80.062 0.008 L82.458 0.008 L91.187 9.463 L91.346 9.463 L91.346 0.008 L93.909 0.008 L93.909 12.883"/></svg>
+      </div>
+      <div class="idx"><b>04</b><span>/ 05</span><i class="pill">СКЭС</i><i class="tag hold">в справке</i></div>
+    </header>
+    <div class="kick"><i></i>Долевое строительство · два застройщика</div>
+    <h1>Убытки по одному дому не делим, пока не ясна роль каждого застройщика.</h1>
+    <div class="cols">
+      <article>
+        <h2>Фабула</h2>
+        <p>Администрация Муравленко и управление имуществом против ООО «СЗ „Гор-Строй“» и АО «Центр развития инвестиционных проектов». ДДУ от 11 марта 2016 г. с Центром, права перешли к Гор-Строю 16 марта 2017 г., квартиры переданы 28 ноября 2017 г. Требования: 93&nbsp;236&nbsp;004,75&nbsp;руб. на расселение, 193&nbsp;565&nbsp;480,60&nbsp;руб. на устранение недостатков, 200&nbsp;657,57&nbsp;руб. на обследование. Первая инстанция отказала. Апелляция взыскала расселение и обследование с Гор-Строя.</p>
+      </article>
+      <article>
+        <h2>Позиция</h2>
+        <p>Округ это оставил и вернул требование об устранении недостатков и отказ против Центра. Коллегия отменила взыскание с Гор-Строя и распределение пошлины и направила дело на новое рассмотрение вместе с требованиями к Центру. Передача прав по ДДУ сама не снимает с прежнего застройщика ответственность за нарушения до передачи и не возлагает на нового ответственность за действия прежнего. Гарантия по статье 7 Закона №&nbsp;214-ФЗ — не ответственность за любое ухудшение в гарантийный срок: нужна причинная связь.</p>
+      </article>
+    </div>
+    <aside class="limit">
+      <h2>Предел</h2>
+      <p>Суммы этим определением не взысканы. В остальной части постановление округа от 15 июля 2026 г. оставлено в силе. Суду при новом рассмотрении нужно развести договорную, гарантийную и деликтную ответственность и не ставить одного ответчика в преимущество перед другим.</p>
+    </aside>
+  </div>
+  <footer class="cite">
+    <div>
+      <p class="who">Определение Судебной коллегии по экономическим спорам Верховного Суда Российской Федерации от 23 ноября 2026 г. №&nbsp;304-ЭС26-11983. Резолютивная часть объявлена 11 ноября 2026 г. Дело №&nbsp;А81-12352/2021.</p>
+      <a class="url" href="https://www.vsrf.ru/lk/practice/stor_pdf_ec/2583196">vsrf.ru/lk/practice/stor_pdf_ec/2583196</a>
+    </div>
+    <a class="qr" href="https://www.vsrf.ru/lk/practice/stor_pdf_ec/2583196"><img src="qr/04.png" alt="QR на текст акта"></a>
+  </footer>
+</section>
+
+<section class="page card">
+  <div class="sheet">
+    <header class="card-top">
+      <div class="brand">
+        <svg viewBox="0 -0.2 93.91 13.3" role="img" aria-label="YAHATIN" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M2.938 0.008 L7.420 5.861 L7.604 5.861 L12.086 0.008 L15.026 0.008 L8.802 7.828 L8.802 12.883 L6.222 12.883 L6.222 7.828 L-0.002 0.008 L2.938 0.008"/><path fill="#EF3F3D" d="M6.926 2.873 L9.209 -0.005 L6.270 -0.005 L5.509 1.020 L6.926 2.873"/><path fill="currentColor" d="M23.724 7.841 L21.194 2.347 L21.060 2.347 L18.530 7.841 L23.724 7.841 M13.453 12.883 L19.627 0.008 L22.618 0.008 L28.792 12.883 L26.044 12.883 L24.478 9.476 L17.776 9.476 L16.201 12.883 L13.453 12.883"/><path fill="currentColor" d="M30.283 0.008 L32.871 0.008 L32.871 5.603 L41.425 5.603 L41.425 0.008 L44.021 0.008 L44.021 12.883 L41.425 12.883 L41.425 7.269 L32.871 7.269 L32.871 12.883 L30.283 12.883 L30.283 0.008"/><path fill="currentColor" d="M55.782 7.841 L53.252 2.347 L53.118 2.347 L50.589 7.841 L55.782 7.841 M45.512 12.883 L51.686 0.008 L54.677 0.008 L60.850 12.883 L58.103 12.883 L56.536 9.476 L49.835 9.476 L48.260 12.883 L45.512 12.883"/><path fill="currentColor" d="M59.453 0.008 L72.731 0.008 L72.731 1.680 L67.378 1.680 L67.378 12.883 L64.798 12.883 L64.798 1.680 L59.453 1.680 L59.453 0.008"/><path fill="currentColor" d="M74.675 0.008 H77.263 V12.883 H74.675 Z"/><path fill="currentColor" d="M93.909 12.883 L91.530 12.883 L82.809 3.441 L82.650 3.441 L82.650 12.883 L80.062 12.883 L80.062 0.008 L82.458 0.008 L91.187 9.463 L91.346 9.463 L91.346 0.008 L93.909 0.008 L93.909 12.883"/></svg>
+      </div>
+      <div class="idx"><b>05</b><span>/ 05</span><i class="pill">СКЭС</i><i class="tag hold">в справке</i></div>
+    </header>
+    <div class="kick"><i></i>Банкротство · кредитные каникулы и наследник</div>
+    <h1>Каникулы на наследника сами не переходят. Без сообщения банка просрочки нет.</h1>
+    <div class="cols">
+      <article>
+        <h2>Фабула</h2>
+        <p>Банк «Развитие-Столица» выдал Оруджову М.Г. 7,5 млн руб. 4 мая 2023 г. под залог квартиры. 26 декабря 2024 г. заёмщик (инвалидность II группы) просил паузу. 27 декабря банк дал шесть месяцев и новый график, первый платёж — 21 июля 2025 г. В тот же день заёмщик умер. Сын Э.М. принял наследство. Нотариус уведомил банк 18 февраля 2025 г. В апреле банк подал на банкротство, считая около 7,4 млн просроченными, без льготы и без нового уведомления наследнику. Суды ввели банкротство и учли требование как залоговое.</p>
+      </article>
+      <article>
+        <h2>Позиция</h2>
+        <p>Коллегия отменила акты и вернула дело в Арбитражный суд города Москвы. Льгота связана с личностью заёмщика и на наследника сама не переходит: с этим коллегия согласилась. Но банк, который льготу дал и о наследнике знает, должен сообщить, что она кончилась, назвать условия без неё и выдать новый график. Пока этого нет, платежи по графику, который наследник знал, просрочкой не считаются. Одной фразы «каникулы на наследника не действуют» для банкротства мало.</p>
+      </article>
+    </div>
+    <aside class="limit">
+      <h2>Предел</h2>
+      <p>Производство не прекращено. Кадастровая стоимость квартиры выше 14,6 млн руб. при требовании менее 7,4 млн; банк не объяснил, зачем при таком залоге банкротство. Опора: ст.&nbsp;6.1-1 Закона о потребительском кредите, п.&nbsp;3 ст.&nbsp;307 ГК, п.&nbsp;61 постановления Пленума №&nbsp;9.</p>
+    </aside>
+  </div>
+  <footer class="cite">
+    <div>
+      <p class="who">Определение Судебной коллегии по экономическим спорам Верховного Суда Российской Федерации от 2 ноября 2026 г. №&nbsp;305-ЭС26-5428(3). Резолютивная часть объявлена 19 октября 2026 г. Дело №&nbsp;А40-78218/2025.</p>
+      <a class="url" href="https://www.vsrf.ru/lk/practice/stor_pdf_ec/2578996">vsrf.ru/lk/practice/stor_pdf_ec/2578996</a>
+    </div>
+    <a class="qr" href="https://www.vsrf.ru/lk/practice/stor_pdf_ec/2578996"><img src="qr/05.png" alt="QR на текст акта"></a>
+  </footer>
+</section>
+
+</body>
+</html>
